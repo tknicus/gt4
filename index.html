@@ -20,16 +20,14 @@
             background-color: #050505;
             background-image: radial-gradient(circle at top right, #111827, #000000);
             color: #ffffff;
-            /* CRITICAL FIX: Allow scrolling when keyboard is open */
-            min-height: 100dvh; 
-            overflow-y: auto; 
+            min-height: 100dvh;
+            overflow-y: auto;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
             margin: 0;
-            padding: 1rem;
-            /* Add extra padding at bottom so user can scroll past the keyboard */
-            padding-bottom: 5rem; 
+            padding: 0.75rem;
+            padding-bottom: 14rem;
         }
 
         /* Glassmorphism Effect */
@@ -85,60 +83,60 @@
         }
     </style>
 </head>
-<body>
+<body class="sm:items-center sm:p-4 sm:pb-20">
 
     <!-- Main Container -->
-    <div class="glass-card rounded-2xl p-5 sm:p-8 w-full max-w-md mx-auto flex flex-col gap-6">
+    <div class="glass-card rounded-2xl p-4 sm:p-8 w-full max-w-md mx-auto flex flex-col gap-4 sm:gap-6">
         
         <!-- Header Section -->
         <div class="text-center">
-            <h2 class="text-xs uppercase tracking-[0.2em] text-sky-500 font-bold mb-2">Pro Trading Environment</h2>
-            <h1 class="text-2xl sm:text-3xl font-extrabold gradient-text tracking-tight leading-tight">The GOLDEN Trader<br>Risk Calculator</h1>
-        </div>
-
-        <!-- Inputs Section -->
-        <div class="flex flex-col gap-4">
-            <div>
-                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 ml-1">Capital ($ / Cents)</label>
-                <input type="number" id="capital" value="1000" class="w-full rounded-xl py-3 px-4 text-xl sm:text-2xl neon-input" placeholder="0">
-            </div>
-            
-            <div>
-                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 ml-1">Lot Size</label>
-                <input type="number" id="lotSize" value="0.01" step="0.01" class="w-full rounded-xl py-3 px-4 text-xl sm:text-2xl neon-input" placeholder="0.00">
-            </div>
-            
-            <div>
-                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 ml-1">Pips (Distance)</label>
-                <input type="number" id="pips" value="10" class="w-full rounded-xl py-3 px-4 text-xl sm:text-2xl neon-input" placeholder="0">
-            </div>
+            <h2 class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-sky-500 font-bold mb-1">Pro Trading Environment</h2>
+            <h1 class="text-xl sm:text-3xl font-extrabold gradient-text tracking-tight leading-tight">The GOLDEN Trader<br>Risk Calculator</h1>
         </div>
 
         <!-- Results Section - 3 Column Grid -->
         <div class="grid grid-cols-3 gap-2 sm:gap-3">
             <!-- Pip Value -->
             <div class="glass-card bg-black/40 rounded-xl p-2 sm:p-3 flex flex-col justify-center items-center text-center">
-                <span class="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Pip Value</span>
-                <span id="pipValue" class="font-bold text-gray-200 w-full break-words" style="font-size: clamp(14px, 3.5vw, 22px); line-height: 1.2;">$0.10</span>
+                <span class="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Pip Value</span>
+                <span id="pipValue" class="font-bold text-gray-200 w-full break-words" style="font-size: clamp(12px, 3.2vw, 20px); line-height: 1.2;">$0.10</span>
             </div>
             
             <!-- Risk Amount -->
             <div class="glass-card bg-black/40 rounded-xl p-2 sm:p-3 border border-red-500/20 flex flex-col justify-center items-center text-center relative overflow-hidden">
                 <div class="absolute inset-0 bg-red-500/5 z-0"></div>
-                <span class="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2 z-10">Risk Amt</span>
-                <span id="totalAmount" class="font-black neon-red z-10 w-full break-words" style="font-size: clamp(14px, 3.5vw, 24px); line-height: 1.2;">$1.00</span>
+                <span class="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 z-10">Risk Amt</span>
+                <span id="totalAmount" class="font-black neon-red z-10 w-full break-words" style="font-size: clamp(12px, 3.2vw, 22px); line-height: 1.2;">$1.00</span>
             </div>
             
             <!-- % Risk -->
             <div class="glass-card bg-black/40 rounded-xl p-2 sm:p-3 border border-sky-500/20 flex flex-col justify-center items-center text-center relative overflow-hidden">
                 <div class="absolute inset-0 bg-sky-500/5 z-0"></div>
-                <span class="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2 z-10">% Risk</span>
-                <span id="percentage" class="font-bold neon-blue z-10 w-full break-words" style="font-size: clamp(11px, 2.8vw, 18px); line-height: 1.2;">0.00%</span>
+                <span class="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 z-10">% Risk</span>
+                <span id="percentage" class="font-bold neon-blue z-10 w-full break-words" style="font-size: clamp(11px, 2.9vw, 18px); line-height: 1.2;">0.00%</span>
+            </div>
+        </div>
+
+        <!-- Inputs Section -->
+        <div class="flex flex-col gap-3 sm:gap-4">
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 ml-1">Capital ($ / Cents)</label>
+                <input type="number" id="capital" value="1000" class="w-full rounded-xl py-2.5 sm:py-3 px-4 text-lg sm:text-2xl neon-input" placeholder="0">
+            </div>
+            
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 ml-1">Lot Size</label>
+                <input type="number" id="lotSize" value="0.01" step="0.01" class="w-full rounded-xl py-2.5 sm:py-3 px-4 text-lg sm:text-2xl neon-input" placeholder="0.00">
+            </div>
+            
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 ml-1">Pips (Distance)</label>
+                <input type="number" id="pips" value="10" class="w-full rounded-xl py-2.5 sm:py-3 px-4 text-lg sm:text-2xl neon-input" placeholder="0">
             </div>
         </div>
         
         <!-- Footer -->
-        <div class="flex flex-col items-center gap-3 text-[10px] text-gray-500 border-t border-white/10 pt-4 mt-2">
+        <div class="flex flex-col items-center gap-2 text-[10px] text-gray-500 border-t border-white/10 pt-3 mt-1">
             <p class="text-center">Calculated for Cent Account (USC) / Standard Gold (XAUUSD)</p>
             <div class="flex items-center gap-2 bg-emerald-500/10 text-emerald-400 px-3 py-1.5 rounded-full border border-emerald-500/20 font-medium">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
@@ -179,7 +177,13 @@
 
         // Add event listeners for real-time calculation
         ['capital', 'lotSize', 'pips'].forEach(id => {
-            document.getElementById(id).addEventListener('input', calculateRisk);
+            const el = document.getElementById(id);
+            el.addEventListener('input', calculateRisk);
+            el.addEventListener('focus', function () {
+                setTimeout(() => {
+                    this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 250);
+            });
         });
         
         // Initial calculation on load
